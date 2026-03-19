@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Slider?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.effect.DropShadow?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" 
+      fx:controller="com.kawaii.memory.MenuController"
+      alignment="CENTER" spacing="25" styleClass="root" prefWidth="800" prefHeight="700">
+
+    <Label text="🌸 Kawaii Memory 🌸" styleClass="title-label" style="-fx-font-size: 50px;"/>
+    
+    <Label text="Choose your Mode:" styleClass="label" style="-fx-font-size: 20px;"/>
+
+    <Button text="🐰 Relax Mode (No Timer)" onAction="#startRelax" styleClass="menu-button" prefWidth="300" prefHeight="60"/>
+    
+    <Button text="🔥 Challenge Mode (Timed)" onAction="#startChallenge" styleClass="menu-button" prefWidth="300" prefHeight="60"/>
+
+    <VBox alignment="CENTER" spacing="10" style="-fx-padding: 30 0 0 0;">
+        <Label text="🔊 Volume" styleClass="label"/>
+        <Slider fx:id="volumeSlider" min="0" max="1" value="0.5" maxWidth="200"/>
+    </VBox>
+
+</VBox>

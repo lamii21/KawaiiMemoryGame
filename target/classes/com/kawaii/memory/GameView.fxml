@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Slider?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.kawaii.memory.GameController" fx:id="rootPane" styleClass="root" prefWidth="800" prefHeight="700">
+    
+    <top>
+        <VBox alignment="CENTER" spacing="10" style="-fx-padding: 20;">
+            <Label text="✨ Kawaii Memory ✨" styleClass="title-label"/>
+            <HBox alignment="CENTER" spacing="30" styleClass="info-box">
+                <Label fx:id="scoreLabel" text="Score: 0" />
+                <Label fx:id="timerLabel" text="Time: 0s" />
+            </HBox>
+        </VBox>
+    </top>
+
+    <left>
+        <VBox alignment="TOP_CENTER" spacing="10" style="-fx-padding: 30 0 0 20;">
+            <!-- Speech Bubble -->
+            <Label fx:id="mascotMessage" text="Good Luck!" wrapText="true" maxWidth="120" styleClass="speech-bubble"/>
+            <!-- Mascot Emoji -->
+            <Label fx:id="mascotLabel" text="🐱" style="-fx-font-size: 80px;"/>
+        </VBox>
+    </left>
+
+    <center>
+        <GridPane fx:id="gameGrid" alignment="CENTER" hgap="15" vgap="15" style="-fx-padding: 20;">
+            <!-- Cards will be added here dynamically -->
+        </GridPane>
+    </center>
+
+    <bottom>
+        <VBox alignment="CENTER" spacing="15" style="-fx-padding: 20;">
+            <!-- Power-Ups Bar -->
+            <HBox alignment="CENTER" spacing="20">
+                <Button fx:id="peekButton" text="👁️ Peek (2s)" onAction="#usePeek" styleClass="powerup-button"/>
+                <Button fx:id="shuffleButton" text="🔀 Shuffle" onAction="#useShuffle" styleClass="powerup-button"/>
+                <Button fx:id="timeButton" text="⏳ +10s" onAction="#useExtraTime" styleClass="powerup-button"/>
+            </HBox>
+            
+            <HBox alignment="CENTER" spacing="15">
+                <Button text="🏠 Menu" onAction="#returnToMenu" styleClass="button"/>
+                <Button fx:id="restartButton" text="💖 Restart Game 💖" onAction="#startNewGame" styleClass="button"/>
+                <VBox alignment="CENTER">
+                    <Label text="🔊" style="-fx-font-size: 12px;"/>
+                    <Slider fx:id="gameVolumeSlider" min="0" max="1" value="0.5" maxWidth="80" />
+                </VBox>
+            </HBox>
+        </VBox>
+    </bottom>
+
+</BorderPane>
